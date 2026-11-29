@@ -39,6 +39,11 @@ namespace Blackjack
         /// <param name="rank">The rank of the card.</param>
         public Card(Suit suit, Rank rank)
         {
+            if (!Enum.IsDefined(suit))
+                throw new ArgumentOutOfRangeException(nameof(suit), suit, "Suit is not a defined member.");
+            if (!Enum.IsDefined(rank))
+                throw new ArgumentOutOfRangeException(nameof(rank), rank, "Rank is not a defined member.");
+
             Suit = suit;
             Rank = rank;
         }
