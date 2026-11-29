@@ -104,8 +104,8 @@
         {
             int points = GetPoints();
             int dealerPoints = dealer.GetPoints();
-            bool isBlackjack = !isSplitHand && points == Settings.BlackjackScore && CardsInHand.Count == 2;
-            bool dealerBlackjack = dealerPoints == Settings.BlackjackScore && dealer.CardsInHand.Count == 2;
+            bool isBlackjack = IsBlackjack(isSplitHand);
+            bool dealerBlackjack = IsBlackjack(false);
 
             if (points > Settings.BlackjackScore)
             {
@@ -145,6 +145,11 @@
         public int CardCount()
         {
             return CardsInHand.Count;
+        }
+
+        public bool IsBlackjack(bool isSplitHand)
+        {
+            return !isSplitHand && GetPoints() == Settings.BlackjackScore && CardsInHand.Count == 2;
         }
     }
 }

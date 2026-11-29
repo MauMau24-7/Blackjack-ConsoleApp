@@ -196,7 +196,8 @@
         /// </summary>
         private void DealerTurn()
         {
-            bool anyAlive = Player.Hands.Any(h => h.GetPoints() <= Settings.BlackjackScore);
+            bool isSplit = Player.Hands.Count > 1;
+            bool anyAlive = Player.Hands.Any(h => h.GetPoints() <= Settings.BlackjackScore && !h.IsBlackjack(isSplit));
 
             while (anyAlive && DealerHand.GetPoints() < Settings.DealerStandsOn)
             {

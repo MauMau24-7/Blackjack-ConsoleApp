@@ -15,7 +15,6 @@
     |-> Add Double Down (double the bet, draw exactly one card, hand is done)
     |-> Split Aces: each Ace hand only gets one card
     |-> Allow splitting cards with the same point value (e.g. King + Jack)
-    |-> Dealer: skip drawing when the player has a Blackjack (display only)
     -----------------------------------------------------------------------------------------------
     - Chips
     |
