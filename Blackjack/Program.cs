@@ -32,8 +32,43 @@
     -----------------------------------------------------------------------------------------------
     - Testing
     |
-    |-> Move the manual tests (GetResultAgainst, Payout, RemoveUpTo) into a unit test project
-    |-> Test edge cases: 0 chips, amount 1, only large chips, split with too few chips
+    |-> Add Xunit tests for Hand
+    |   |-> GetPoints()
+    |   |-> GetResultAgainst()
+    |   |-> IsBlackjack()
+    |   |-> AddCard()
+    |   |-> RemoveCard()
+    |   |-> ClearCards()
+    |   |-> CardCount()
+    |   |-> GetCard()
+    |   |-> ToText()
+    |
+    |-> Add Xunit tests for ChipStack
+    |   |-> AmountToStack()   (total value always equals amount)
+    |   |-> GetCount()
+    |   |-> GetTotalValue()
+    |   |-> Add()             (negative amount throws)
+    |   |-> Remove()          (negative throws, too few chips throws)
+    |   |-> HasEnoughChips()
+    |   |-> RemoveUpTo()      (exact, with change, not enough chips, 0)
+    |   |-> AddStack()
+    |
+    |-> Add Xunit tests for Payout
+    |   |-> Calculate()
+    |
+    |-> Add Xunit tests for Player
+    |   |-> Constructor       (start amount, one empty hand)
+    |   |-> Bet()             (negative throws, too many chips throws, chips removed)
+    |   |-> CollectPayout()   (chips after Win, Push, Loss)
+    |
+    |-> Add Xunit tests for CardDeck
+    |   |-> CreateDeck()      (52 cards, 13 per suit, no duplicates, AmountOfDecks)
+    |   |-> Draw()            (last card, deck shrinks, empty deck throws)
+    |   |-> Shuffle()         (same count and contents)
+    |
+    |-> Test edge cases
+    |   |-> 0 chips, amount 1, only large chips
+    |   |-> Split with too few chips (extract CanSplit rule from Game first)
     -----------------------------------------------------------------------------------------------
     - Optional features
     |
