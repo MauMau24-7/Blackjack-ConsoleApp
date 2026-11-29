@@ -52,6 +52,18 @@
         /// Decides if bets are on or off.
         /// </summary>
         public static bool BetsOn = false;
+        /// <summary>
+        /// Defines the value assigned to a face card.
+        /// </summary>
+        public const int FaceValue = 10;
+        /// <summary>
+        /// Defines the value of an ace when it is treated as high.
+        /// </summary>
+        public const int AceValueHigh = 11;
+        /// <summary>
+        /// Defines the value of an ace when it is treated as low.
+        /// </summary>
+        public const int AceValueLow = 1;
 
         /// <summary>
         /// Forces a split hand for testing. Only has an effect when <see cref="DebugMode"/> is true.
