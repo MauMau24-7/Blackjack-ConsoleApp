@@ -37,9 +37,13 @@
         /// </summary>
         public const int BlackjackScore = 21;
         /// <summary>
-        /// Defines the blackjack payout ratio.
+        /// The numerator of the blackjack payout ratio.
         /// </summary>
-        public const int BlackjackPayout = 3 / 2;
+        public const int BlackjackPayoutNumerator = 3;
+        /// <summary>
+        /// The denominator of the blackjack payout ratio.
+        /// </summary>
+        public const int BlackjackPayoutDenominator = 2;
         /// <summary>
         /// Defines the payout multiplier for normal winnings.
         /// </summary>

@@ -16,7 +16,7 @@
         {
             return result switch
             {
-                HandResult.Blackjack => bet + (bet * Settings.BlackjackPayout),
+                HandResult.Blackjack => bet + bet * Settings.BlackjackPayoutNumerator / Settings.BlackjackPayoutDenominator,
                 HandResult.Win => bet * Settings.NormalPayout,
                 HandResult.Push => bet,
                 HandResult.Loss or HandResult.Busted => 0,
