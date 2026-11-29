@@ -105,8 +105,8 @@
             }
             else
             {
-                Player.Hands[0].AddCard(new Card(Suit.Clubs, 2));
-                Player.Hands[0].AddCard(new Card(Suit.Spades, 2));
+                Player.Hands[0].AddCard(new Card(Suit.Clubs, 14));
+                Player.Hands[0].AddCard(new Card(Suit.Spades, 14));
                 DealerHand.AddCard(new Card(Suit.Hearts, 2));
                 DealerHand.AddCard(new Card(Suit.Diamonds, 2));
             }
@@ -151,6 +151,7 @@
                         hand.IsDone = true;
                         break;
                     case "split" or "sp" when CanSplit(hand):
+                        bool isAce = hand.GetCard(1).Value == 14;
                         Hand splitHand = new Hand();
                         Card moved = hand.GetCard(1);
 
@@ -162,6 +163,8 @@
 
                         hand.AddCard(CardDeck.Draw(Deck));
                         splitHand.AddCard(CardDeck.Draw(Deck));
+                        hand.IsDone = true;
+                        splitHand.IsDone = true;
                         break;
                     case "deck" when Settings.DebugMode:                                                // tool to see the rest of the deck
                         for (int i = 0; i < Deck.Count; i++)
