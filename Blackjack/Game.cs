@@ -105,10 +105,10 @@
             }
             else
             {
-                Player.Hands[0].AddCard(new Card(Suit.Clubs, 14));
-                Player.Hands[0].AddCard(new Card(Suit.Spades, 14));
-                DealerHand.AddCard(new Card(Suit.Hearts, 2));
-                DealerHand.AddCard(new Card(Suit.Diamonds, 2));
+                Player.Hands[0].AddCard(new Card(Suit.Clubs, Rank.Two));
+                Player.Hands[0].AddCard(new Card(Suit.Spades, Rank.Two));
+                DealerHand.AddCard(new Card(Suit.Hearts, Rank.Two));
+                DealerHand.AddCard(new Card(Suit.Diamonds, Rank.Two));
             }
         }
 
@@ -151,7 +151,7 @@
                         hand.IsDone = true;
                         break;
                     case "split" or "sp" when CanSplit(hand):
-                        bool isAce = hand.GetCard(1).Value == 14;
+                        bool isAce = hand.GetCard(1).Rank == Rank.Ace;
                         Hand splitHand = new Hand();
                         Card moved = hand.GetCard(1);
 
@@ -288,7 +288,7 @@
         private bool CanSplit(Hand hand)
         {
             return Player.Hands.Count == 1 && hand.CardCount() == 2 &&
-                hand.GetCard(0).Value == hand.GetCard(1).Value &&
+                hand.GetCard(0).Rank == hand.GetCard(1).Rank &&
                 (!Settings.BetsOn || Player.Chips.HasEnoughChips(hand.BetStack.GetTotalValue()));
         }
 

@@ -18,30 +18,18 @@
         public int GetPoints()
         {
             int points = 0;
-            int aces = 0;   // number of Aces still counted as 11
+            int aces = 0;
 
             foreach (Card card in CardsInHand)
             {
-                if (card.Value >= 2 && card.Value <= 10)
-                {
-                    points += card.Value;
-                }
-                else if (card.Value >= 11 && card.Value <= 13)
-                {
-                    points += 10;
-                }
-                else if (card.Value == 14)
-                {
-                    points += 11;
-                    aces++;
-                }
+                points += card.Points;
+                if (card.IsAce) aces++;
             }
-
-            // Over Settings.BlackjackScore? Downgrade Aces from 11 to 1 (subtract 10) one at a time
+            // Over Settings.BlackjackScore? Downgrade Aces from Settings.AceValueHigh to Settings.AceValueLow one at a time
             // until the hand is safe or no Aces are left.
             while (points > Settings.BlackjackScore && aces > 0)
             {
-                points -= 10;
+                points -= Settings.AceValueHigh - Settings.AceValueLow;
                 aces--;
             }
 

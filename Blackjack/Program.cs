@@ -13,7 +13,7 @@
     - Game rules
     |
     |-> Add Double Down (double the bet, draw exactly one card, hand is done)
-    |-> Allow splitting cards with the same point value (e.g. King + Jack)
+    |-> Allow splitting cards with the same point value (e.g. King + Jack) as option in Settings.cs
     -----------------------------------------------------------------------------------------------
     - Chips
     |

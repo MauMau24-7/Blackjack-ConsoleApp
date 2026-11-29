@@ -57,9 +57,9 @@
             {
                 foreach (Suit suit in Enum.GetValues<Suit>())
                 {
-                    for (int value = 2; value <= 14; value++)
+                    foreach (Rank rank in Enum.GetValues<Rank>())
                     {
-                        deck.Add(new Card(suit, value));
+                        deck.Add(new Card(suit, rank));
                     }
                 }
             }

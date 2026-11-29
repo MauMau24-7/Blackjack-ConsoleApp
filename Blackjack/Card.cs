@@ -1,4 +1,6 @@
-﻿namespace Blackjack
+﻿using System.Security.Cryptography.X509Certificates;
+
+namespace Blackjack
 {
     /// <summary>
     /// Represents a single playing card and contains the static helper methods
@@ -9,23 +11,36 @@
         /// <summary>
         /// The card's suit.
         /// </summary>
-        public Suit Suit;
+        public Suit Suit { get; }
 
         /// <summary>
-        /// The face value of the card: 2-10 = number cards, 11 = Jack,
-        /// 12 = Queen, 13 = King, 14 = Ace.
+        /// The card's rank.
         /// </summary>
-        public int Value;
+        public Rank Rank { get; }
+        /// <summary>
+        /// Gets the point value of the card.
+        /// </summary>
+        public int Points => Rank switch
+        {
+            >= Rank.Two and <= Rank.Ten => (int)Rank,
+            Rank.Jack or Rank.Queen or Rank.King => Settings.FaceValue,
+            Rank.Ace => Settings.AceValueHigh,
+            _ => throw new ArgumentOutOfRangeException(nameof(Rank), Rank, "Cannot calculate points for an undefined rank."),
+        };
+        /// <summary>
+        /// Gets a value indicating whether the card is an ace.
+        /// </summary>
+        public bool IsAce => Rank == Rank.Ace;
 
         /// <summary>
-        /// Creates a new card.
+        /// Initializes a new card with the specified suit and rank.
         /// </summary>
-        /// <param name="suit">The suit (0 = clubs, 1 = spades, 2 = hearts, 3 = diamonds).</param>
-        /// <param name="value">The face value (2-14, where 14 is the Ace).</param>
-        public Card(Suit suit, int value)
+        /// <param name="suit">The suit of the card.</param>
+        /// <param name="rank">The rank of the card.</param>
+        public Card(Suit suit, Rank rank)
         {
             Suit = suit;
-            Value = value;
+            Rank = rank;
         }
 
         /// <summary>
@@ -50,18 +65,21 @@
         /// <returns>The value as text, or "Unknown" if the value is out of range.</returns>
         public string GetValueAsText()
         {
-            if (Value >= 2 && Value <= 10)
-                return Value.ToString();
-            else if (Value == 11)
-                return "J";
-            else if (Value == 12)
-                return "Q";
-            else if (Value == 13)
-                return "K";
-            else if (Value == 14)
-                return "A";
-            else
-                return "Unknown";
+            switch (Rank)
+            {
+                case >= Rank.Two and <= Rank.Ten:
+                    return ((int)Rank).ToString();
+                case Rank.Jack:
+                    return "J";
+                case Rank.Queen:
+                    return "Q";
+                case Rank.King:
+                    return "K";
+                case Rank.Ace:
+                    return "A";
+                default:
+                    return "Unknown";
+            }
         }
 
         /// <summary>
