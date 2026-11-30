@@ -117,7 +117,7 @@
         /// </summary>
         private void PlayerTurn()
         {
-            if (DealerHand.GetPoints() == Settings.BlackjackScore) return;
+            if (DealerHand.GetPoints() == GameRules.BlackjackScore) return;
             for (int i = 0; i < Player.Hands.Count; i++)
             {
                 PlayHand(Player.Hands[i]);
@@ -132,7 +132,7 @@
         /// <param name="hand">The hand to play.</param>
         private void PlayHand(Hand hand)
         {
-            while (hand.GetPoints() < Settings.BlackjackScore && !hand.IsDone)
+            while (hand.GetPoints() < GameRules.MaxScore && !hand.IsDone)
             {
                 Console.Clear();
                 ShowTable(hand, false);
@@ -200,9 +200,9 @@
         private void DealerTurn()
         {
             bool isSplit = Player.Hands.Count > 1;
-            bool anyAlive = Player.Hands.Any(h => h.GetPoints() <= Settings.BlackjackScore && !h.IsBlackjack(isSplit));
+            bool anyAlive = Player.Hands.Any(h => h.GetPoints() <= GameRules.MaxScore && !h.IsBlackjack(isSplit));
 
-            while (anyAlive && DealerHand.GetPoints() < Settings.DealerStandsOn)
+            while (anyAlive && DealerHand.GetPoints() < GameRules.DealerStandsOn)
             {
                 DealerHand.AddCard(CardDeck.Draw(Deck));
             }
@@ -219,7 +219,7 @@
                 HandResult result = hand.GetResultAgainst(DealerHand, Player.Hands.Count > 1);
                 if (Settings.BetsOn) Player.CollectPayout(hand.BetStack, result);
 
-                ShowResult(result, DealerHand.GetPoints() > Settings.BlackjackScore);
+                ShowResult(result, DealerHand.GetPoints() > GameRules.MaxScore);
                 Console.WriteLine();
                 ShowTable(hand, true);
             }

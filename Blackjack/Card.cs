@@ -23,8 +23,8 @@ namespace Blackjack
         public int Points => Rank switch
         {
             >= Rank.Two and <= Rank.Ten => (int)Rank,
-            Rank.Jack or Rank.Queen or Rank.King => Settings.FaceCardPoints,
-            Rank.Ace => Settings.AcePointsHigh,
+            Rank.Jack or Rank.Queen or Rank.King => GameRules.FaceCardPoints,
+            Rank.Ace => GameRules.AcePointsHigh,
             _ => throw new UnreachableException("Cannot calculate points for an undefined rank."),
         };
         /// <summary>

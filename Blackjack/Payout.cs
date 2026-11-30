@@ -16,8 +16,8 @@
         {
             return result switch
             {
-                HandResult.Blackjack => bet + bet * Settings.BlackjackPayoutNumerator / Settings.BlackjackPayoutDenominator,
-                HandResult.Win => bet * Settings.NormalPayout,
+                HandResult.Blackjack => bet + bet * GameRules.BlackjackPayoutNumerator / GameRules.BlackjackPayoutDenominator,
+                HandResult.Win => bet * GameRules.NormalPayout,
                 HandResult.Push => bet,
                 HandResult.Loss or HandResult.Busted => 0,
                 _ => throw new ArgumentOutOfRangeException(nameof(result))

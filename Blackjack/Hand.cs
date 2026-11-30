@@ -10,11 +10,9 @@
         public ChipStack BetStack { get; set; } = new ChipStack();
 
         /// <summary>
-        /// Calculates the Blackjack score of a hand.
-        /// Number cards count their value, J/Q/K count 10, and Aces count 11
-        /// unless that would bust the hand, in which case they count 1.
+        /// Calculates the total point value of the cards in the hand.
         /// </summary>
-        /// <returns>The best possible score of the hand.</returns>
+        /// <returns>The hand's point total, with aces downgraded as needed to avoid exceeding the Blackjack score.</returns>
         public int GetPoints()
         {
             int points = 0;
@@ -27,9 +25,9 @@
             }
             // Over Settings.BlackjackScore? Downgrade Aces from Settings.AcePointsHigh to Settings.AcePointsLow one at a time
             // until the hand is safe or no Aces are left.
-            while (points > Settings.BlackjackScore && aces > 0)
+            while (points > GameRules.MaxScore && aces > 0)
             {
-                points -= Settings.AcePointsHigh - Settings.AcePointsLow;
+                points -= GameRules.AcePointsHigh - GameRules.AcePointsLow;
                 aces--;
             }
 
@@ -95,7 +93,7 @@
             bool isBlackjack = IsBlackjack(isSplitHand);
             bool dealerBlackjack = dealer.IsBlackjack(false);
 
-            if (points > Settings.BlackjackScore)
+            if (points > GameRules.MaxScore)
             {
                 return HandResult.Busted;
             }
@@ -111,7 +109,7 @@
             {
                 return HandResult.Loss;
             }
-            if (dealerPoints > Settings.BlackjackScore)
+            if (dealerPoints > GameRules.MaxScore)
             {
                 return HandResult.Win;
             }
@@ -137,7 +135,7 @@
 
         public bool IsBlackjack(bool isSplitHand)
         {
-            return !isSplitHand && GetPoints() == Settings.BlackjackScore && CardsInHand.Count == 2;
+            return !isSplitHand && GetPoints() == GameRules.BlackjackScore && CardsInHand.Count == 2;
         }
     }
 }

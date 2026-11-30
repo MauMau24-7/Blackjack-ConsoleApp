@@ -29,26 +29,6 @@
         /// </summary>
         public const int ReshuffleThreshold = 18;
         /// <summary>
-        /// Represents the minimum hand value at which the dealer must stand.
-        /// </summary>
-        public const int DealerStandsOn = 17;
-        /// <summary>
-        /// Represents the score needed for a Blackjack. Also the max score before a bust.
-        /// </summary>
-        public const int BlackjackScore = 21;
-        /// <summary>
-        /// The numerator of the blackjack payout ratio.
-        /// </summary>
-        public const int BlackjackPayoutNumerator = 3;
-        /// <summary>
-        /// The denominator of the blackjack payout ratio.
-        /// </summary>
-        public const int BlackjackPayoutDenominator = 2;
-        /// <summary>
-        /// Defines the payout multiplier for normal winnings.
-        /// </summary>
-        public const int NormalPayout = 2;
-        /// <summary>
         /// The name of the player.
         /// </summary>
         public static string PlayerName = "Player";
@@ -56,18 +36,6 @@
         /// Decides if bets are on or off.
         /// </summary>
         public static bool BetsOn = false;
-        /// <summary>
-        /// Defines the value assigned to a face card.
-        /// </summary>
-        public const int FaceCardPoints = 10;
-        /// <summary>
-        /// Defines the value of an ace when it is treated as high.
-        /// </summary>
-        public const int AcePointsHigh = 11;
-        /// <summary>
-        /// Defines the value of an ace when it is treated as low.
-        /// </summary>
-        public const int AcePointsLow = 1;
 
         /// <summary>
         /// Forces a split hand for testing. Only has an effect when <see cref="DebugMode"/> is true.
@@ -76,12 +44,6 @@
         {
             get => forceSplit && DebugMode;
             set => forceSplit = value;
-        }
-
-        static Settings()
-        {
-            if (AcePointsLow > AcePointsHigh)
-                throw new InvalidOperationException("AcePoints must be smaller than AcePointsHigh.");
         }
 
         /// <summary>

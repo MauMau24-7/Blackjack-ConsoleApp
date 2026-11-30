@@ -7,7 +7,7 @@
         {
             Card card = new Card(Suit.Hearts, Rank.Ace);
 
-            Assert.Equal(Settings.AcePointsHigh, card.Points);
+            Assert.Equal(GameRules.AcePointsHigh, card.Points);
         }
 
         [Theory]
@@ -29,7 +29,7 @@
         {
             Card card = new Card(Suit.Clubs, (Rank)rank);
 
-            Assert.Equal(Settings.FaceCardPoints, card.Points);
+            Assert.Equal(GameRules.FaceCardPoints, card.Points);
         }
 
         [Fact]
