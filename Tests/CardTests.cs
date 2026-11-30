@@ -37,6 +37,7 @@
         {
             Assert.Throws<ArgumentOutOfRangeException>(() => new Card(Suit.Clubs, (Rank)99));
         }
+
         [Fact]
         public void Constructor_UndefinedSuit_ThrowsArgumentOutOfRangeException()
         {
