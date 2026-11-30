@@ -78,6 +78,12 @@
             set => forceSplit = value;
         }
 
+        static Settings()
+        {
+            if (AcePointsLow > AcePointsHigh)
+                throw new InvalidOperationException("AcePoints must be smaller than AcePointsHigh.");
+        }
+
         /// <summary>
         /// Skips all <see cref="Pause(int)"/> for testing. Only has an effect when <see cref="DebugMode"/> is true.
         /// </summary>
