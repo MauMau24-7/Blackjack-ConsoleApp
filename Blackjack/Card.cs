@@ -1,10 +1,9 @@
-﻿using System.Security.Cryptography.X509Certificates;
+﻿using System.Diagnostics;
 
 namespace Blackjack
 {
     /// <summary>
-    /// Represents a single playing card and contains the static helper methods
-    /// for working with decks and hands (shuffling, drawing, scoring).
+    /// Represents a single playing card.
     /// </summary>
     internal class Card
     {
@@ -20,12 +19,13 @@ namespace Blackjack
         /// <summary>
         /// Gets the point value of the card.
         /// </summary>
+        /// <exception cref="UnreachableException">Thrown when the rank is unknown.</exception>
         public int Points => Rank switch
         {
             >= Rank.Two and <= Rank.Ten => (int)Rank,
-            Rank.Jack or Rank.Queen or Rank.King => Settings.FaceValue,
-            Rank.Ace => Settings.AceValueHigh,
-            _ => throw new ArgumentOutOfRangeException(nameof(Rank), Rank, "Cannot calculate points for an undefined rank."),
+            Rank.Jack or Rank.Queen or Rank.King => Settings.FaceCardPoints,
+            Rank.Ace => Settings.AcePointsHigh,
+            _ => throw new UnreachableException("Cannot calculate points for an undefined rank."),
         };
         /// <summary>
         /// Gets a value indicating whether the card is an ace.
@@ -49,9 +49,10 @@ namespace Blackjack
         }
 
         /// <summary>
-        /// Converts the suit number into its display symbol.
+        /// Gets the suit as a text symbol.
         /// </summary>
-        /// <returns>The suit symbol, or "Unknown" if the suit is out of range.</returns>
+        /// <returns>The text symbol corresponding to the suit.</returns>
+        /// <exception cref="UnreachableException">Thrown when the suit value is unknown.</exception>
         public string GetSuitAsText()
         {
             switch (Suit)
@@ -60,40 +61,36 @@ namespace Blackjack
                 case Suit.Spades: return "♠";
                 case Suit.Hearts: return "♥";
                 case Suit.Diamonds: return "♦";
-                default: return "Unknown";
+                default: throw new UnreachableException("Unknown Suit");
             }
         }
 
         /// <summary>
-        /// Converts the card value into its display text (e.g. 11 becomes "J").
+        /// Gets the Rank as a text character.
         /// </summary>
-        /// <returns>The value as text, or "Unknown" if the value is out of range.</returns>
-        public string GetValueAsText()
+        /// <returns>The text character corresponding to the rank.</returns>
+        /// <exception cref="UnreachableException">Thrown when the rank value is unknown.</exception>
+        public string GetRankAsText()
         {
             switch (Rank)
             {
                 case >= Rank.Two and <= Rank.Ten:
                     return ((int)Rank).ToString();
-                case Rank.Jack:
-                    return "J";
-                case Rank.Queen:
-                    return "Q";
-                case Rank.King:
-                    return "K";
-                case Rank.Ace:
-                    return "A";
-                default:
-                    return "Unknown";
+                case Rank.Jack: return "J";
+                case Rank.Queen: return "Q";
+                case Rank.King: return "K";
+                case Rank.Ace: return "A";
+                default: throw new UnreachableException("Unknown Rank");
             }
         }
 
         /// <summary>
         /// Returns the card as a printable string, e.g. "♥ A".
         /// </summary>
-        /// <returns>The suit symbol followed by the value.</returns>
+        /// <returns>The suit symbol followed by the rank.</returns>
         public string ToText()
         {
-            return $"{GetSuitAsText()} {GetValueAsText()}";
+            return $"{GetSuitAsText()} {GetRankAsText()}";
         }
     }
 }
