@@ -1,7 +1,4 @@
-﻿using Xunit;
-using Blackjack;
-
-namespace Blackjack.Tests
+﻿namespace Blackjack.Tests
 {
     public class CardTests
     {
@@ -10,7 +7,7 @@ namespace Blackjack.Tests
         {
             Card card = new Card(Suit.Hearts, Rank.Ace);
 
-            Assert.Equal(Settings.AceValueHigh, card.Points);
+            Assert.Equal(Settings.AcePointsHigh, card.Points);
         }
 
         [Theory]
@@ -32,7 +29,7 @@ namespace Blackjack.Tests
         {
             Card card = new Card(Suit.Clubs, (Rank)rank);
 
-            Assert.Equal(Settings.FaceValue, card.Points);
+            Assert.Equal(Settings.FaceCardPoints, card.Points);
         }
 
         [Fact]
@@ -64,11 +61,44 @@ namespace Blackjack.Tests
         [InlineData((int)Rank.Jack, "J")]
         [InlineData((int)Rank.Ten, "10")]
         [InlineData((int)Rank.Two, "2")]
-        public void GetValueAsText_ByRank_ReturnsExpected(int rank, string expected)
+        public void GetRankAsText_ByRank_ReturnsExpected(int rank, string expected)
         {
             Card card = new Card(Suit.Clubs, (Rank)rank);
 
-            Assert.Equal(expected, card.GetValueAsText());
+            Assert.Equal(expected, card.GetRankAsText());
+        }
+
+        [Fact]
+        public void Points_AllDefinedRanks_DoNotThrow()
+        {
+            foreach (Rank rank in Enum.GetValues<Rank>())
+            {
+                Card card = new Card(Suit.Hearts, rank);
+
+                Assert.True(card.Points > 0);
+            }
+        }
+
+        [Fact]
+        public void GetRankAsText_AllDefinedRanks_DoNotThrow()
+        {
+            foreach (Rank rank in Enum.GetValues<Rank>())
+            {
+                Card card = new Card(Suit.Hearts, rank);
+
+                Assert.False(string.IsNullOrEmpty(card.GetRankAsText()));
+            }
+        }
+
+        [Fact]
+        public void GetSuitAsText_AllDefinedSuits_DoNotThrow()
+        {
+            foreach (Suit suit in Enum.GetValues<Suit>())
+            {
+                Card card = new Card(suit, Rank.Ace);
+
+                Assert.False(string.IsNullOrEmpty(card.GetSuitAsText()));
+            }
         }
 
         [Theory]
