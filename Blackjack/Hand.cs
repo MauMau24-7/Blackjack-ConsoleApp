@@ -1,4 +1,6 @@
-﻿namespace Blackjack
+﻿using System.Diagnostics;
+
+namespace Blackjack
 {
     /// <summary>
     /// Represents a hand and manages its cards and points.
@@ -93,35 +95,20 @@
             bool isBlackjack = IsBlackjack(isSplitHand);
             bool dealerBlackjack = dealer.IsBlackjack(false);
 
-            if (points > GameRules.MaxScore)
-            {
-                return HandResult.Busted;
-            }
-            if (isBlackjack && dealerBlackjack)
-            {
-                return HandResult.Push;
-            }
-            if (isBlackjack && !dealerBlackjack)
-            {
-                return HandResult.Blackjack;
-            }
-            if (!isBlackjack && dealerBlackjack)
-            {
-                return HandResult.Loss;
-            }
-            if (dealerPoints > GameRules.MaxScore)
-            {
-                return HandResult.Win;
-            }
-            if (points > dealerPoints)
-            {
-                return HandResult.Win;
-            }
-            if (points < dealerPoints)
-            {
-                return HandResult.Loss;
-            }
-            return HandResult.Push;
+            if (points > GameRules.MaxScore)            return HandResult.Busted;
+            if (isBlackjack && dealerBlackjack)         return HandResult.Push;
+            if (isBlackjack && !dealerBlackjack)        return HandResult.Blackjack;
+            if (!isBlackjack && dealerBlackjack)        return HandResult.Loss;
+            if (dealerPoints > GameRules.MaxScore)      return HandResult.Win;
+            if (points > dealerPoints)                  return HandResult.Win;
+            if (points < dealerPoints)                  return HandResult.Loss;
+            if (points == dealerPoints)                 return HandResult.Push;
+
+            throw new UnreachableException
+            (
+                $"No fitting HandResult for points={points}, dealerPoints={dealerPoints}, " +
+                $"isBlackjack={isBlackjack}, dealerBlackjack={dealerBlackjack}."
+            );
         }
 
         /// <summary>
