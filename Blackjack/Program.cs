@@ -32,17 +32,6 @@
     -----------------------------------------------------------------------------------------------
     - Testing
     |
-    |-> Add Xunit tests for Hand
-    |   |-> GetPoints()
-    |   |-> GetResultAgainst()
-    |   |-> IsBlackjack()
-    |   |-> AddCard()
-    |   |-> RemoveCard()
-    |   |-> ClearCards()
-    |   |-> CardCount()
-    |   |-> GetCard()
-    |   |-> ToText()
-    |
     |-> Add Xunit tests for ChipStack
     |   |-> AmountToStack()   (total value always equals amount)
     |   |-> GetCount()
