@@ -25,11 +25,11 @@
                 points += card.Points;
                 if (card.IsAce) aces++;
             }
-            // Over Settings.BlackjackScore? Downgrade Aces from Settings.AceValueHigh to Settings.AceValueLow one at a time
+            // Over Settings.BlackjackScore? Downgrade Aces from Settings.AcePointsHigh to Settings.AcePointsLow one at a time
             // until the hand is safe or no Aces are left.
             while (points > Settings.BlackjackScore && aces > 0)
             {
-                points -= Settings.AceValueHigh - Settings.AceValueLow;
+                points -= Settings.AcePointsHigh - Settings.AcePointsLow;
                 aces--;
             }
 

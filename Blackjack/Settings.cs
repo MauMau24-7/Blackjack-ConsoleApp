@@ -59,15 +59,15 @@
         /// <summary>
         /// Defines the value assigned to a face card.
         /// </summary>
-        public const int FaceValue = 10;
+        public const int FaceCardPoints = 10;
         /// <summary>
         /// Defines the value of an ace when it is treated as high.
         /// </summary>
-        public const int AceValueHigh = 11;
+        public const int AcePointsHigh = 11;
         /// <summary>
         /// Defines the value of an ace when it is treated as low.
         /// </summary>
-        public const int AceValueLow = 1;
+        public const int AcePointsLow = 1;
 
         /// <summary>
         /// Forces a split hand for testing. Only has an effect when <see cref="DebugMode"/> is true.
